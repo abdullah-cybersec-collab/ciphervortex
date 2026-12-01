@@ -53,6 +53,10 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+  --color-critical: var(--critical);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -73,26 +77,32 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  color-scheme: dark;
+  --radius: 0.25rem;
+  --background: oklch(0.13 0.012 160);
+  --foreground: oklch(0.93 0.012 150);
+  --card: oklch(0.165 0.014 160);
+  --card-foreground: oklch(0.93 0.012 150);
+  --popover: oklch(0.165 0.014 160);
+  --popover-foreground: oklch(0.93 0.012 150);
+  --primary: oklch(0.84 0.21 148);
+  --primary-foreground: oklch(0.13 0.012 160);
+  --secondary: oklch(0.22 0.018 160);
+  --secondary-foreground: oklch(0.93 0.012 150);
+  --muted: oklch(0.22 0.018 160);
+  --muted-foreground: oklch(0.68 0.03 155);
+  --accent: oklch(0.22 0.018 160);
+  --accent-foreground: oklch(0.93 0.012 150);
+  --destructive: oklch(0.72 0.18 28);
+  --destructive-foreground: oklch(0.13 0.012 160);
+  --critical: oklch(0.7 0.24 10);
+  --warning: oklch(0.84 0.16 88);
+  --info: oklch(0.8 0.11 215);
+  --heat-low: oklch(0.88 0.13 148);
+  --heat-high: oklch(0.4 0.13 150);
+  --border: oklch(0.29 0.022 160);
+  --input: oklch(0.29 0.022 160);
+  --ring: oklch(0.84 0.21 148);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -152,5 +162,6 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-mono);
   }
 }

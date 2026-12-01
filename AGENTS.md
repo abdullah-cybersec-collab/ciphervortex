@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Pure program logic lives in `src/lib/hunter/` (`types.ts`, `constants.ts`, `detection.ts`, `session.ts`); React files under `src/components/hunter/` only render it. Why: the code mirrors a C++ console program plan and must stay testable without a browser.
+- `detection.ts` uses hand-written algorithms (substring match, sorts, searches) and bounds-checks array indexes via `safeAt`; do not swap in `includes`, `sort` or `find`. Why: the assignment grades own implementations and safe coding.
+- Thresholds and capacities are named constants in `constants.ts`, never inline numbers. Why: required by the brief.
+- Console behaviour is covered by `src/lib/hunter/testcases.ts`, shared by the in-app Test cases tab and `src/test/hunter.test.ts`. Why: one source of expected output.
+- All data is invented and all logic runs in the browser; no backend. Why: it is a simulation.
