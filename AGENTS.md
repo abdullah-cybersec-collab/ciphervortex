@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,6 +28,7 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Project rules
@@ -35,4 +37,5 @@ use the editor.
 - `detection.ts` uses hand-written algorithms (substring match, sorts, searches) and bounds-checks array indexes via `safeAt`; do not swap in `includes`, `sort` or `find`. Why: the assignment grades own implementations and safe coding.
 - Thresholds and capacities are named constants in `constants.ts`, never inline numbers. Why: required by the brief.
 - Console behaviour is covered by `src/lib/hunter/testcases.ts`, shared by the in-app Test cases tab and `src/test/hunter.test.ts`. Why: one source of expected output.
-- All data is invented and all logic runs in the browser; no backend. Why: it is a simulation.
+- Threat-hunting data stays invented and simulation logic stays browser-only; Cloud is used only for accounts and private profiles. Why: authentication must not change console behavior.
+- AccountProvider owns the single root-mounted auth listener; account dialogs stay inline on the public console, with an independent public recovery page. Why: signing in or out must not reset an in-progress simulation.

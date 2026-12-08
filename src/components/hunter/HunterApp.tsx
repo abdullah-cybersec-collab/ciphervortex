@@ -2,6 +2,7 @@ import { useReducer, useState } from "react";
 
 import { REQUIREMENTS } from "@/lib/hunter/requirements";
 import { Session } from "@/lib/hunter/session";
+import { AccountControls } from "@/components/account/AccountControls";
 
 import { ConsoleView } from "./ConsoleView";
 import { FilesPanel } from "./FilesPanel";
@@ -52,7 +53,7 @@ export function HunterApp() {
 
   return (
     <main className="flex min-h-screen flex-col bg-background font-mono text-foreground lg:h-screen">
-      <header className="flex items-center gap-3 border-b border-border bg-card px-4 py-2">
+      <header className="hunter-enter flex items-center gap-3 border-b border-border bg-card px-4 py-2">
         <span className="flex shrink-0 gap-1.5" aria-hidden="true">
           <span className="size-3 rounded-full bg-destructive" />
           <span className="size-3 rounded-full bg-warning" />
@@ -61,6 +62,7 @@ export function HunterApp() {
         <h1 className="min-w-0 truncate text-sm text-foreground">
           threat_hunter.exe - Endpoint Threat Hunter &amp; MITRE ATT&amp;CK Mapper
         </h1>
+        <AccountControls />
       </header>
 
       <div className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[19rem_minmax(0,1fr)]">
@@ -88,7 +90,7 @@ export function HunterApp() {
             ))}
           </div>
 
-          <div className="h-[70vh] min-h-0 lg:h-auto lg:flex-1">
+          <div key={tab} className="hunter-enter h-[70vh] min-h-0 lg:h-auto lg:flex-1">
             {tab === "console" ? (
               <ConsoleView session={session} onSubmit={submit} onRestart={restart} />
             ) : tab === "tests" ? (

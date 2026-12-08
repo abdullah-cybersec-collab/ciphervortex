@@ -103,6 +103,9 @@
   --border: oklch(0.29 0.022 160);
   --input: oklch(0.29 0.022 160);
   --ring: oklch(0.84 0.21 148);
+  --google-background: oklch(0.187 0.002 285);
+  --google-foreground: oklch(0.917 0.002 110);
+  --google-border: oklch(0.653 0.006 130);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -163,5 +166,44 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-mono);
+  }
+}
+
+.google-sign-in {
+  background: var(--google-background);
+  color: var(--google-foreground);
+  border-color: var(--google-border);
+  gap: 10px;
+  padding-inline: 12px;
+}
+
+@keyframes hunter-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hunter-enter {
+    animation: hunter-enter 180ms ease-out both;
+  }
+  [role="tab"] {
+    transition:
+      color 150ms ease,
+      border-color 150ms ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .account-dialog,
+  .account-dialog ~ *,
+  [data-slot="dialog-overlay"] {
+    animation: none !important;
+    transition: none !important;
   }
 }

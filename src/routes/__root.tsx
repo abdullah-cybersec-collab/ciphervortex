@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { AccountProvider } from "@/components/account/AccountProvider";
 
 function NotFoundComponent() {
   return (
@@ -82,10 +83,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Endpoint Threat Hunter & MITRE ATT&CK Mapper" },
-      { name: "description", content: "Console-style threat hunting simulation with invented data." },
+      {
+        name: "description",
+        content: "Console-style threat hunting simulation with invented data.",
+      },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "Endpoint Threat Hunter & MITRE ATT&CK Mapper" },
-      { property: "og:description", content: "Console-style threat hunting simulation with invented data." },
+      {
+        property: "og:description",
+        content: "Console-style threat hunting simulation with invented data.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
@@ -130,7 +137,9 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <AccountProvider>
+        <Outlet />
+      </AccountProvider>
     </QueryClientProvider>
   );
 }
