@@ -85,13 +85,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Endpoint Threat Hunter & MITRE ATT&CK Mapper" },
       {
         name: "description",
-        content: "Console-style threat hunting simulation with invented data.",
+        content: "Endpoint threat hunting console with detection rules and MITRE ATT&CK mapping.",
       },
       { name: "author", content: "Lovable" },
       { property: "og:title", content: "Endpoint Threat Hunter & MITRE ATT&CK Mapper" },
       {
         property: "og:description",
-        content: "Console-style threat hunting simulation with invented data.",
+        content: "Endpoint threat hunting console with detection rules and MITRE ATT&CK mapping.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

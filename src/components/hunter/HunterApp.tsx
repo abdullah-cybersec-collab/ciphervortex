@@ -1,15 +1,13 @@
 import { useReducer, useState } from "react";
 
-import { REQUIREMENTS } from "@/lib/hunter/requirements";
 import { Session } from "@/lib/hunter/session";
 import { AccountControls } from "@/components/account/AccountControls";
 
 import { ConsoleView } from "./ConsoleView";
 import { FilesPanel } from "./FilesPanel";
-import { RequirementsTab } from "./RequirementsTab";
 import { TestCasesTab } from "./TestCasesTab";
 
-type Tab = "console" | "tests" | "requirements";
+type Tab = "console" | "tests";
 
 function saveFile(name: string, content: string): void {
   const url = URL.createObjectURL(new Blob([content], { type: "text/plain" }));
@@ -45,10 +43,6 @@ export function HunterApp() {
   const tabs: { id: Tab; label: string }[] = [
     { id: "console", label: "Console" },
     { id: "tests", label: "Test cases" },
-    {
-      id: "requirements",
-      label: `Requirements R1-R10 (${session.requirements.length}/${REQUIREMENTS.length})`,
-    },
   ];
 
   return (
@@ -93,10 +87,8 @@ export function HunterApp() {
           <div key={tab} className="hunter-enter h-[70vh] min-h-0 lg:h-auto lg:flex-1">
             {tab === "console" ? (
               <ConsoleView session={session} onSubmit={submit} onRestart={restart} />
-            ) : tab === "tests" ? (
-              <TestCasesTab />
             ) : (
-              <RequirementsTab done={session.requirements} />
+              <TestCasesTab />
             )}
           </div>
         </section>

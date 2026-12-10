@@ -4,7 +4,7 @@ import { HunterApp } from "@/components/hunter/HunterApp";
 
 const TITLE = "Endpoint Threat Hunter & MITRE ATT&CK Mapper";
 const DESCRIPTION =
-  "A console-style simulation that loads invented endpoint events, runs detection rules and maps alerts to MITRE ATT&CK tactics.";
+  "An endpoint threat hunting console that loads events, runs detection rules and maps alerts to MITRE ATT&CK tactics.";
 
 export const Route = createFileRoute("/")({
   head: () => ({

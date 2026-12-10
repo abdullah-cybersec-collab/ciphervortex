@@ -204,7 +204,6 @@ export class Session {
   private printBanner(): void {
     this.print("==============================================", "title");
     this.print(" Endpoint Threat Hunter & MITRE ATT&CK Mapper", "title");
-    this.print(" Simulation - all data is invented", "dim");
     this.print("==============================================", "title");
   }
 
