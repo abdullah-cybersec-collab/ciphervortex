@@ -33,9 +33,10 @@ use the editor.
 
 ## Project rules
 
-- Pure program logic lives in `src/lib/hunter/` (`types.ts`, `constants.ts`, `detection.ts`, `session.ts`); React files under `src/components/hunter/` only render it. Why: the code mirrors a C++ console program plan and must stay testable without a browser.
+- Production console logic lives in `src/lib/hunter/cpp/engine.cpp`; React renders the `ConsoleSession` adapter, while TypeScript detection/session remain regression references. Why: the console must execute actual C++ without changing the web interface.
 - `detection.ts` uses hand-written algorithms (substring match, sorts, searches) and bounds-checks array indexes via `safeAt`; do not swap in `includes`, `sort` or `find`. Why: the assignment grades own implementations and safe coding.
 - Thresholds and capacities are named constants in `constants.ts`, never inline numbers. Why: required by the brief.
-- Console behaviour is covered by `src/lib/hunter/testcases.ts`, shared by the in-app Test cases tab and `src/test/hunter.test.ts`. Why: one source of expected output.
+- Console behaviour is covered by `src/lib/hunter/testcases.ts`, shared by the in-app C++ Test cases tab and regression tests through a session factory. Why: both engines use one source of expected output.
+- Compile C++ with `bun src/lib/hunter/cpp/build.ts` in an Emscripten shell; it generates constants.hpp from constants.ts and serves the binary only from public/wasm after hydration. Why: keep thresholds synchronized and Wasm out of SSR/Worker execution.
 - Threat-hunting data stays invented and simulation logic stays browser-only; Cloud is used only for accounts and private profiles. Why: authentication must not change console behavior.
 - AccountProvider owns the single root-mounted auth listener; account dialogs stay inline on the public console, with an independent public recovery page. Why: signing in or out must not reset an in-progress simulation.

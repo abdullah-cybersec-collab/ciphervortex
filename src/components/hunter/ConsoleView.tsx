@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
-import type { ConsoleLine, HeatmapView, LineKind, Session } from "@/lib/hunter/session";
+import type { ConsoleLine, HeatmapView, LineKind } from "@/lib/hunter/session";
+import type { ConsoleSession } from "@/lib/hunter/cpp-session";
 
 const LINE_CLASS: Record<LineKind, string> = {
   out: "text-foreground",
@@ -82,7 +83,7 @@ export function ConsoleView({
   onSubmit,
   onRestart,
 }: {
-  session: Session;
+  session: ConsoleSession;
   onSubmit: (text: string) => void;
   onRestart: () => void;
 }) {

@@ -2,6 +2,7 @@
 // Each case starts a fresh session, types the inputs and checks the output.
 
 import { Session } from "./session";
+import type { ConsoleSession } from "./cpp-session";
 
 export interface Expectation {
   text: string;
@@ -19,7 +20,7 @@ export interface TestCase {
   name: string;
   inputs: string[];
   expected: Expectation[];
-  setup: (session: Session) => void;
+  setup: (session: ConsoleSession) => void;
 }
 
 // countOccurrences: how many times needle appears in haystack.
@@ -152,9 +153,9 @@ export const TEST_CASES: TestCase[] = [
 ];
 
 // runTestCase: plays one case and compares the output with what is expected.
-export function runTestCase(test: TestCase): TestOutcome {
+export function runTestCase(test: TestCase, createSession: () => ConsoleSession = () => new Session()): TestOutcome {
   const failures: string[] = [];
-  const session = new Session();
+  const session = createSession();
   test.setup(session);
   const before = session.lines.length;
   try {
@@ -175,5 +176,6 @@ export function runTestCase(test: TestCase): TestOutcome {
     }
   }
   if (session.prompt.length === 0) failures.push("The prompt did not return.");
+  session.dispose?.();
   return { pass: failures.length === 0, output, failures };
 }

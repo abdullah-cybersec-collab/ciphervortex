@@ -8,4 +8,5 @@
 # Console changes
 - [x] Remove the Requirements option from the website.
 - [x] Remove the invented-data statement from the console and page descriptions.
-- [ ] Replace console logic with C++: awaiting browser versus desktop choice.
+- [x] Replace console logic with browser-compiled C++, keeping the web interface and accounts.
+- [x] Verify C++ console behavior through existing cases and desktop/mobile browser interactions.

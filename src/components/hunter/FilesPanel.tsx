@@ -8,11 +8,12 @@ import {
   RISK_POINTS,
   TACTIC_COUNT,
 } from "@/lib/hunter/constants";
-import type { FileName, Session } from "@/lib/hunter/session";
+import type { FileName } from "@/lib/hunter/session";
+import type { ConsoleSession } from "@/lib/hunter/cpp-session";
 
 type Slot = "events" | "rules" | "whitelist";
 
-export function FilesPanel({ session, onChange }: { session: Session; onChange: () => void }) {
+export function FilesPanel({ session, onChange }: { session: ConsoleSession; onChange: () => void }) {
   const [slot, setSlot] = useState<Slot>("events");
   const names: Record<Slot, FileName> = {
     events: session.eventsFileName,
@@ -89,7 +90,7 @@ export function FilesPanel({ session, onChange }: { session: Session; onChange: 
       </label>
 
       <div className="border-t border-border pt-3 text-muted-foreground">
-        <div className="mb-1 text-foreground">constants.ts</div>
+        <div className="mb-1 text-foreground">constants.hpp</div>
         <div>MAX_HOSTS = {MAX_HOSTS}</div>
         <div>TACTIC_COUNT = {TACTIC_COUNT}</div>
         <div>CHAIN_MIN_TACTICS = {CHAIN_MIN_TACTICS}</div>

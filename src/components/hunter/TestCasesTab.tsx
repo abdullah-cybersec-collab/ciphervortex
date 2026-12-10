@@ -2,14 +2,15 @@ import { useState } from "react";
 
 import { runTestCase, TEST_CASES } from "@/lib/hunter/testcases";
 import type { TestOutcome } from "@/lib/hunter/testcases";
+import type { ConsoleSession } from "@/lib/hunter/cpp-session";
 
-export function TestCasesTab() {
+export function TestCasesTab({ createSession }: { createSession: () => ConsoleSession }) {
   const [results, setResults] = useState<Record<string, TestOutcome>>({});
   const passed = TEST_CASES.filter((test) => results[test.id]?.pass === true).length;
 
   const runAll = () => {
     const next: Record<string, TestOutcome> = {};
-    for (const test of TEST_CASES) next[test.id] = runTestCase(test);
+    for (const test of TEST_CASES) next[test.id] = runTestCase(test, createSession);
     setResults(next);
   };
 
@@ -58,7 +59,7 @@ export function TestCasesTab() {
                   <button
                     type="button"
                     onClick={() =>
-                      setResults((old) => ({ ...old, [test.id]: runTestCase(test) }))
+                      setResults((old) => ({ ...old, [test.id]: runTestCase(test, createSession) }))
                     }
                     aria-label={`Run ${test.name}`}
                     className="rounded-sm border border-primary px-3 py-1 text-primary hover:bg-primary hover:text-primary-foreground"

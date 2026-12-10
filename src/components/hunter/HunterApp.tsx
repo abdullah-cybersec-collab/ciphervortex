@@ -1,7 +1,9 @@
-import { useReducer, useState } from "react";
+import { useEffect, useReducer, useRef, useState } from "react";
 
-import { Session } from "@/lib/hunter/session";
+import { CppSession, loadCppEngine } from "@/lib/hunter/cpp-session";
+import type { EngineModule } from "@/lib/hunter/cpp/engine";
 import { AccountControls } from "@/components/account/AccountControls";
+import { Button } from "@/components/ui/button";
 
 import { ConsoleView } from "./ConsoleView";
 import { FilesPanel } from "./FilesPanel";
@@ -21,11 +23,35 @@ function saveFile(name: string, content: string): void {
 }
 
 export function HunterApp() {
-  const [session, setSession] = useState(() => new Session());
+  const [session, setSession] = useState<CppSession | null>(null);
+  const [engine, setEngine] = useState<EngineModule | null>(null);
+  const [error, setError] = useState("");
+  const [attempt, setAttempt] = useState(0);
+  const activeSession = useRef<CppSession | null>(null);
   const [, refresh] = useReducer((count: number) => count + 1, 0);
   const [tab, setTab] = useState<Tab>("console");
 
+  useEffect(() => {
+    let cancelled = false;
+    setError("");
+    loadCppEngine().then((module) => {
+      if (cancelled) return;
+      const next = new CppSession(module);
+      activeSession.current = next;
+      setEngine(module);
+      setSession(next);
+    }).catch(() => {
+      if (!cancelled) setError("The console could not start. Please try again.");
+    });
+    return () => {
+      cancelled = true;
+      activeSession.current?.dispose();
+      activeSession.current = null;
+    };
+  }, [attempt]);
+
   const submit = (text: string) => {
+    if (!session) return;
     session.submit(text);
     const file = session.takeDownload();
     if (file) saveFile(file.name, file.content);
@@ -33,10 +59,13 @@ export function HunterApp() {
   };
 
   const restart = () => {
-    const next = new Session();
+    if (!session || !engine) return;
+    const next = new CppSession(engine);
     next.files = session.files;
     next.useBadEvents = session.useBadEvents;
     next.simulateMissing = session.simulateMissing;
+    session.dispose();
+    activeSession.current = next;
     setSession(next);
   };
 
@@ -61,34 +90,40 @@ export function HunterApp() {
 
       <div className="grid min-h-0 flex-1 grid-cols-1 lg:grid-cols-[19rem_minmax(0,1fr)]">
         <div className="order-2 min-h-0 lg:order-1 lg:overflow-auto">
-          <FilesPanel session={session} onChange={refresh} />
+          {session ? <FilesPanel session={session} onChange={refresh} /> : null}
         </div>
 
         <section className="order-1 flex min-h-0 min-w-0 flex-col lg:order-2">
           <div role="tablist" className="flex flex-wrap border-b border-border bg-card text-xs">
             {tabs.map((item) => (
-              <button
+              <Button
                 key={item.id}
                 type="button"
                 role="tab"
                 aria-selected={tab === item.id}
+                variant="ghost"
                 onClick={() => setTab(item.id)}
                 className={
                   tab === item.id
-                    ? "border-b-2 border-primary px-4 py-2 text-primary"
-                    : "border-b-2 border-transparent px-4 py-2 text-muted-foreground hover:text-foreground"
+                    ? "h-auto rounded-none border-b-2 border-primary px-4 py-2 text-xs font-normal text-primary"
+                    : "h-auto rounded-none border-b-2 border-transparent px-4 py-2 text-xs font-normal text-muted-foreground hover:text-foreground"
                 }
               >
                 {item.label}
-              </button>
+              </Button>
             ))}
           </div>
 
           <div key={tab} className="hunter-enter h-[70vh] min-h-0 lg:h-auto lg:flex-1">
-            {tab === "console" ? (
+            {!session || !engine ? (
+              <div role={error ? "alert" : "status"} className="p-4 text-sm text-muted-foreground">
+                {error || "Starting console…"}
+                {error ? <Button variant="outline" className="ml-3" onClick={() => setAttempt((value) => value + 1)}>Try again</Button> : null}
+              </div>
+            ) : tab === "console" ? (
               <ConsoleView session={session} onSubmit={submit} onRestart={restart} />
             ) : (
-              <TestCasesTab />
+              <TestCasesTab createSession={() => new CppSession(engine)} />
             )}
           </div>
         </section>

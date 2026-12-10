@@ -604,7 +604,6 @@ export function formatHeatmapGrid(heatmap: readonly number[][], hosts: readonly 
 export function buildReport(input: ReportInput): string {
   const lines: string[] = [];
   lines.push("ENDPOINT THREAT HUNTER & MITRE ATT&CK MAPPER - REPORT");
-  lines.push("(simulation - all data is invented)");
   lines.push("");
   lines.push("== SUMMARY ==");
   lines.push(`Events file: ${input.eventsFile}`);
