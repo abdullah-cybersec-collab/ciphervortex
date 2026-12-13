@@ -3,16 +3,24 @@
 //   - TanStack devtools (dev-only, first), tanstackStart, viteReact, tailwindcss, tsConfigPaths,
 //     nitro (build-only using cloudflare as a default target), VITE_* env injection, @ path alias,
 //     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
-// Never set ssr.external or resolve.external: the Worker has no runtime module resolution, so
-// the build fails. Never add compression (compressPublicAssets, vite-plugin-compression):
-// hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
-export default defineConfig({
-  tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
-    server: { entry: "server" },
-  },
-});
+// GitHub Pages only serves static files, so the GitHub workflow sets GITHUB_PAGES=true to
+// build a single-page app. Every other build (Lovable, local) is unchanged.
+const pages = process.env["GITHUB_PAGES"] === "true";
+
+export default defineConfig(
+  pages
+    ? {
+        nitro: false,
+        vite: { base: process.env["BASE_PATH"] ?? "/" },
+        tanstackStart: { spa: { enabled: true }, server: { entry: "server" } },
+      }
+    : {
+        tanstackStart: {
+          // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
+          server: { entry: "server" },
+        },
+      },
+);
