@@ -29,7 +29,7 @@ let modulePromise: Promise<EngineModule> | undefined;
 export function loadCppEngine(): Promise<EngineModule> {
   if (!modulePromise) {
     modulePromise = import("./cpp/engine.js")
-      .then(({ default: createEngine }) => createEngine({ locateFile: (path) => `/wasm/${path}` }))
+      .then(({ default: createEngine }) => createEngine({ locateFile: (path) => `${import.meta.env.BASE_URL}wasm/${path}` }))
       .catch((error: unknown) => { modulePromise = undefined; throw error; });
   }
   return modulePromise;
